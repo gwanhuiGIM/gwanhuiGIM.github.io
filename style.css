@@ -966,3 +966,43 @@ main.subjects ul.phase-facts li > b::before { content: "•"; margin-right: 6px;
 /* 대표 핵심역량 9개(2026-11-28): 3열일 때는 3×3이 맞으니 마지막 홀수 카드를 넓히지 않는다(2열 이하는 위 규칙 그대로). 3열 시작 = 목록 폭 924px(카드 3×300 + 간격 2×12) — 화면 폭이 아니라 목록 폭으로 판정 */
 .home .core7 ol { container-type: inline-size; }
 @container (min-width: 924px) { .home .core7 > ol > li:last-child:nth-child(odd) { grid-column: auto; } }
+
+/* 2026-11-29 상세 6페이지: 담당 수준을 배지 모양으로 구분 + 프로젝트 구현·담당 내용 줄 정렬 통일(사용자 11-29 안 B q2o)
+   채움 = 본인 (주) 담당·개인 개발 / 테두리 = 구현·작업 참여 / 점선 회색 = 팀 담당. 접힌 사례는 첫 사실 한 줄만, 펼치면 전부. */
+.badge-team.t-mine { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.badge-team.t-part { background: transparent; border-color: var(--accent); color: var(--accent); }
+.badge-team.t-team { background: transparent; border: 1px dashed var(--muted); color: var(--muted); font-weight: 500; }
+main.case-layout.outline section > details.impl { padding-left: 0; border-left: 0; }
+main.case-layout.outline section > details.impl > summary { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 20px; column-gap: 16px; row-gap: 4px; align-items: start; padding: 16px 4px; }
+main.case-layout.outline details.impl > summary > .badge-team { grid-column: 1; grid-row: 1; justify-self: start; margin-top: 1px; }
+main.case-layout.outline details.impl > summary > h3 { grid-column: 2; grid-row: 1; font-size: 17px; line-height: 1.45; }
+main.case-layout.outline details.impl > summary > .impl-jump { grid-column: 2; grid-row: 2; }
+main.case-layout.outline details.impl > summary::after { grid-column: 3; grid-row: 1; align-self: start; margin-top: -4px; }
+.impl-sub { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--muted); }
+details.impl.is-team > summary > h3 { color: var(--muted); font-weight: 600; }
+main.case-layout .case { padding: 6px 0 4px 60px; margin: 0; }
+main.case-layout details.case > summary { grid-template-columns: minmax(0, 1fr) auto 20px; column-gap: 14px; padding: 16px 4px; }
+main.case-layout .case > summary > h3 { font-size: 18px; line-height: 1.45; }
+main.case-layout .case > summary > h3::before { font-size: 20px; top: 22px; left: 16px; font-weight: 700; }
+main.case-layout details.case > summary > .badge-team { grid-column: 2; grid-row: 1; align-self: start; }
+main.case-layout details.case > summary::after { grid-column: 3; grid-row: 1; align-self: start; margin-top: 8px; }
+main.case-layout details.case > summary > h3 > .case-phase { margin-left: 8px; vertical-align: 2px; font-size: 12px; }
+main.case-layout details.case > summary > .case-facts { grid-column: 1 / span 2; font-size: 15px; }
+main.case-layout .case-facts .cf { grid-template-columns: 5.5em minmax(0, 1fr); }
+main.case-layout .case-facts .cf > b { font-size: 13px; }
+main.case-layout details.case.is-mine { box-shadow: inset 3px 0 0 var(--accent); }
+main.case-layout details.case.is-team > summary > h3 { color: var(--muted); }
+main.case-layout details.case:not([open]) > summary > .case-facts .cf:not(:first-child) { display: none; }
+main.case-layout details.case:not([open]) > summary > .case-facts .cf > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 600px) {
+  main.case-layout.outline section > details.impl > summary { grid-template-columns: minmax(0, 1fr) 20px; }
+  main.case-layout.outline details.impl > summary > .badge-team { grid-column: 1; grid-row: 1; }
+  main.case-layout.outline details.impl > summary > h3 { grid-column: 1; grid-row: 2; }
+  main.case-layout.outline details.impl > summary > .impl-jump { grid-column: 1; grid-row: 3; }
+  main.case-layout.outline details.impl > summary::after { grid-column: 2; grid-row: 1 / span 2; }
+  main.case-layout .case { padding-left: 12px; }
+  main.case-layout details.case > summary { grid-template-columns: minmax(0, 1fr) 20px; }
+  main.case-layout details.case > summary > .badge-team { grid-column: 1; grid-row: 2; justify-self: start; }
+  main.case-layout details.case > summary > .case-facts { grid-column: 1; }
+  main.case-layout details.case > summary::after { grid-column: 2; }
+}
