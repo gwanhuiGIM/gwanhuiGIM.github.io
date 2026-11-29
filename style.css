@@ -432,6 +432,7 @@ details.ai-case { border: 1px solid var(--line); border-radius: 12px; padding: 1
 details.ai-case summary { cursor: pointer; font-weight: 600; }
 @media (max-width: 560px) { .ai-cards { grid-template-columns: 1fr; } .aiflow li { font-size: 13px; } }
 .ai-fig { max-width: 800px; margin: 16px auto 20px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.ai-page section .ai-fig { margin-left: auto; margin-right: auto; }
 .ai-fig img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .ai-fig figcaption { margin: 10px 4px 0; font-size: .92em; line-height: 1.6; color: var(--muted); }
 .aiflow.merge { padding-left: 24px; }
