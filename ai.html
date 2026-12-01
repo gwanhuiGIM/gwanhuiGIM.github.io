@@ -133,7 +133,7 @@
 </ul>
 </section>
 <section id="commands"><h3>슬래시 커맨드·스킬<span class="lc-tag">②③</span><a class="lc-up" href="#flow">↑ 흐름</a></h3><figure class="ai-fig"><img src="images/ai/commands.webp" alt="명령어 도구 상자와 작업별 모델 분배" width="1600" height="896" loading="lazy"><figcaption>왼쪽의 표준화된 명령어 도구 상자와 오른쪽의 작업 성격별 모델 분배 구조를 좌우로 나누어 보여줍니다. 단일 모델에 의존하지 않고 계획·검토·서술에 맞추어 역할을 분배한 형태입니다.</figcaption></figure>
-<p><strong>복잡한 절차를 매번 말로 지시하면 과정이 흔들리고 한 대화창·한 모델에 모든 일을 몰면 문맥이 과부하되어, 반복 절차를 명령어·스킬로 표준화하고 작업 성격별로 모델을 나눴습니다.</strong></p>
+<p><strong>복잡한 절차를 매번 말로 지시하면 과정이 흔들리고 한 대화창에 모든 일을 몰면 문맥이 과부하되어, 반복 절차를 명령어·스킬로 표준화하고 작업을 세션별로 나누며 모델도 작업 성격에 맞춰 배분했습니다.</strong></p>
 <ul>
 <li><b>장치</b>: 반복 절차를 묶은 슬래시 커맨드(/debug·/quiz 등)와 역할 지침 모듈인 스킬(write-readme 등)을 두고, 병렬 작업은 작업자 세션으로 분리했습니다. 계획·판정은 메인 모델이, 독립 검토는 도구 권한을 제한한 보조 에이전트(서브에이전트)와 다른 회사 모델이 맡도록 역할을 배분했습니다.</li>
 <li><b>기대효과</b>: 원인 규명 없는 땜질 수정이나 블랙박스 코드 부채를 줄이고, 작업 단위에 맞는 모델과 연산 강도를 조합해 일관된 결과를 얻으려는 것입니다.</li>
@@ -161,7 +161,7 @@
 </section>
 <section id="auto"><h2>곁들인 자동화</h2><p><strong>작업 세션 밖에서도 사용량 한도 확인이나 반복 점검을 사람이 일일이 챙겨야 하는 부담을 줄이기 위해, 보조 모니터링과 점검 자동화 도구를 함께 운영했습니다.</strong></p>
 <ul>
-<li><b>장치</b>: 여러 에이전트의 사용량·상태를 모아 띄우는 <a href="https://github.com/gwanhuiGIM/agent-sidekick-tools">agent-sidekick-tools</a>(usage-indicator·subdisplay 등)와, 정해진 시각에 짧은 요청을 보내 5시간 사용량 갱신 주기를 업무 시간에 맞추는 예약 도구를 둡니다. 여러 작업공간의 일일 요약, 마감·상태 불일치 점검, 문체 교정 전후 사실 보존 검사도 스크립트로 돌립니다.</li>
+<li><b>장치</b>: 여러 에이전트의 사용량·상태를 모아 띄우는 <a href="https://github.com/gwanhuiGIM/agent-sidekick-tools">agent-sidekick-tools</a>(usage-indicator·subdisplay 등)와, 정해진 시각에 짧은 요청을 보내 5시간 사용량 갱신 주기를 업무 시간에 맞추는 예약 도구를 둡니다. 수동 실행하는 여러 작업공간의 일일 요약과, 마감·상태 불일치 점검, 문체 교정 전후 사실 보존 검사도 스크립트로 돌립니다.</li>
 <li><b>기대효과</b>: 한도 초과나 상태 누락을 뒤늦게 발견하는 일을 줄이고, 반복 확인에 드는 수고를 덜려는 것입니다.</li>
 </ul>
 </section>
