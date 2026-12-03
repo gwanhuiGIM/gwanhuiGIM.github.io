@@ -34,7 +34,7 @@
 </nav>
 
 <main class="case-layout outline">
-<p class="updated">Last modified <time datetime="2026-11-30">2026-11-30</time></p>
+<p class="updated">Last modified <time datetime="2026-12-03">2026-12-03</time></p>
 <section class="overview">
   <h2 id="overview">한눈에 보기</h2>
   <ul class="first-note phase-facts">
@@ -350,8 +350,35 @@
         <p>급하게 정한 주제라 팀은 바꾼 주제를 평가 기준에 맞게 어떻게 표현하고 협동로봇을 어떻게 프로그래밍할지 멘토에게 물었고, 이후 접촉 감지와 물체 잡힘 판단, 나선 동작 구현으로 빠르게 이어 갔습니다.</p>
       </div>
     </div>
+    <div class="step">
+      <h4 class="step-title">사후 분석: 관절 토크로 힘 추정</h4>
+      <div class="step-body">
+        <p>프로젝트가 끝난 뒤 ChatGPT에 직접 질문하며, 당시 왜 막혔는지 협동로봇의 힘 감지 원리부터 다시 정리했습니다. 처음에는 엔드이펙터에 걸리는 힘을 직접 측정한다고 생각했지만, M0609는 6개 관절 토크 센서 값에서 동역학 모델을 보상한 뒤 자코비안 역연산으로 TCP의 힘과 모멘트를 추정하는 구조였습니다. 그 결과 로봇 자세와 레버암에 따라 추정 품질이 달라지며, 긴 그리퍼에 무거운 쟁반을 단 구조는 긴 레버암과 하중 오프셋이 겹쳐 외력 추정에 불리한 조건이었던 것으로 이해하게 되었습니다.</p>
+        <figure class="fig">
+    <img src="images/cobot1/posture-comparison.jpg" alt="ChatGPT 생성 그림: 관절 토크 τext = J(q)^T Wext 식 아래 세 자세 비교. 왼쪽 비교적 유리한 자세(짧은 레버암, 자코비안 조건 양호, 외력 추정 안정적), 가운데 팔을 과도하게 편 자세(특이점 근처, 작은 외력에도 큰 관절 토크 변화, 추정 불안정), 오른쪽 긴 공구와 손목 꺾임(레버암 증가, 중력·관성 영향 큼, 모델 오차에 민감)" width="1200" height="900" loading="lazy">
+    <figcaption class="muted">프로젝트 뒤 정리한 질문 기록에서 가져온 ChatGPT 생성 그림으로, 유리한 자세와 팔을 편 자세, 긴 공구와 손목 꺾임 같은 불리한 자세에 따른 외력 추정 품질을 비교한 개념도입니다.</figcaption>
+  </figure>
+      </div>
+    </div>
+    <div class="step">
+      <h4 class="step-title">사후 분석: 계산보다 환경 구성</h4>
+      <div class="step-body">
+        <p>이어서 중력 보상으로 쟁반 수평을 유지하려던 접근도 다시 짚어 보았습니다. 저는 질문에서 연산을 최적화하더라도 실제 환경 구성으로 보조하지 않으면 쏟아짐을 막기 어려워 보인다고 짚었고, 답변은 중력 보상, 수평 유지, 내용물 출렁임 억제가 각각 다른 제어 문제이며 가감속·저크 제한과 트레이 고정 같은 기구적 안정화가 우선이라는 결론으로 이어졌습니다. 이 정리를 통해 협동로봇을 다룰 때는 제어 연산에 앞서 물리적 작업 환경과 궤적 조건부터 설계해야 한다는 판단 기준을 세웠습니다.</p>
+        <figure class="fig">
+    <img src="images/cobot1/three-control-strategies.svg" alt="도식: 오른쪽으로 가속할 때 ① 중력 보상만 적용하면 트레이가 기울어 액체가 쏠리고, ② 수평 유지 제어는 트레이가 수평이지만 액체가 한쪽으로 쏠리며, ③ 슬로싱 억제용 예측 기울기는 가속 방향으로 트레이를 기울여 액면이 용기와 나란함" width="680" height="492" loading="lazy">
+    <figcaption class="muted">질문 기록에서 가져온 원리 설명용 단순 도식으로, 로봇이 오른쪽으로 가속할 때 ① 중력 보상만 적용, ② 수평 유지, ③ 슬로싱 억제용 기울기 제어의 차이를 보여 줍니다.</figcaption>
+  </figure>
+      </div>
+    </div>
+    <div class="step">
+      <h4 class="step-title">과제 규모와 사흘 검증의 간극</h4>
+      <div class="step-body">
+        <p>같은 과제를 제대로 수행하는 기획안을 ChatGPT로 가늠해 보니, 자세 제어와 슬로싱 관측·궤적 비교까지 포함하면 수 주에서 12주 안팎의 단계별 일정이 필요한 수준이었습니다. 당시 팀이 사흘 안에 가능성을 검증해 보고 방향을 바꾼 선택은, 제한된 일정과 장비 조건 안에서 현실적인 판단이었다고 보게 되었습니다.</p>
+        <p class="muted">전체 질문과 답변은 로보틱스 학습 기록 사이트의 <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-joint-torque-force-sensing.html">M0609 힘·토크 센싱 원리</a>, <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-posture-gravity-compensation.html">자세별 외력 추정 비교</a>, <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-tray-leveling-sloshing.html">슬로싱과 실환경 구성</a>, <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-liquid-transport-project-plan.html">액체 운반 프로젝트 기획</a> 글에 정리해 두었습니다.</p>
+      </div>
+    </div>
   </div>
-  <p class="takeaway">이 경험에서 구현 목표가 주어진 하드웨어와 일정 안에서 실제로 측정하고 제어할 수 있는 범위인지, <strong>작은 검증 코드로 먼저 짚어보고 방향을 결정해야 한다</strong>는 일하는 방식을 배웠습니다.</p>
+  <p class="takeaway">이 경험과 사후 정리를 거치며, 구현 목표가 주어진 하드웨어와 일정 안에서 측정·제어 가능한 범위인지 <strong>작은 검증 코드로 먼저 짚어보고, 제어 연산에 앞서 힘 센싱 구조와 물리적 환경 조건부터 따져야 한다</strong>는 판단 기준을 세웠습니다.</p>
   </details>
 
   <details class="case case-minor is-mine"><summary><h3 id="case-probe">힘 센서 접촉 탐지로 물체 중심 좌표 구하기(probe_grip)<span class="case-phase">구현</span></h3><span class="badge-team t-mine">개인 개발</span><span class="case-facts"><span class="cf"><b>범위</b><span>개인 개발 · 팀 제출본에 병합하지 않은 별개 모듈</span></span><span class="cf"><b>방법</b><span>엔드이펙터에 닿는 힘을 협동로봇 힘 센서로 감지 → 물체 중심 좌표 산출</span></span><span class="cf"><b>한 일</b><span>힘 측정 방식이 다른 접촉 탐지 4가지 · 각각 동작 확인</span></span><span class="cf"><b>조정</b><span>힘 센서 측정 방식·축 방향 숙지 → 작용 힘 조건 부호 조정</span></span></span></summary>
