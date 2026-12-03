@@ -171,6 +171,7 @@
 <section>
   <h2 id="process">담당 내용 <span class="h2-hint">각 번호를 펼치면 사진과 함께 자세한 설명이 나옵니다.</span></h2>
   <details class="case is-mine"><summary><h3 id="case-grip">물체 잡힘 판정<span class="case-phase">구현 · 문제해결</span></h3><span class="badge-team t-mine">본인 주 담당</span><span class="case-facts"><span class="cf"><b>계기</b><span>깊게 물면 그리퍼가 멈춰 성공도 실패도 아닌 상태 → 실패로 읽으면 물체를 문 채 다시 집으러 감</span></span><span class="cf"><b>방법</b><span>잡힘 신호 우선 · 신호가 없으면 손가락 위치·힘으로 대체 판정</span></span><span class="cf"><b>결과</b><span>실제 로봇 시험에서 잡힘 판정 유지</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-grip">파지 판정·예외 처리</a></p>
   <div class="case-steps">
     <div class="step">
       <h4 class="step-title">깊게 물면 그리퍼가 멈추는 경우</h4>
@@ -212,9 +213,11 @@
     </div>
   </div>
   <p class="takeaway">이 과정을 거치며 센서 신호로 상태를 판정할 때는 <strong>신호가 애매해지는 경우부터 정리하고, 로봇을 움직이기 전에 확인할 기준부터 세워야 한다</strong>는 점을 배웠습니다.</p>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-grip">파지 판정·예외 처리</a></p>
   </details>
 
   <details class="case is-mine"><summary><h3 id="case-watchdog">그리퍼 신호 끊김 감시<span class="case-phase">구현</span></h3><span class="badge-team t-mine">본인 주 담당</span><span class="case-facts"><span class="cf"><b>계기</b><span>이동 명령마다 확인 코드를 넣으면 빠뜨리는 곳이 생김</span></span><span class="cf"><b>방법</b><span>신호가 1초 넘게 끊기면 로봇 정지 요청 · 이동 명령을 한 곳에서 감싸 앞뒤로 신호 이상 확인</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-grip">파지 판정·예외 처리</a></p>
   <div class="case-steps">
     <div class="step">
       <h4 class="step-title">이동 명령을 한 곳에서 감싸기</h4>
@@ -227,9 +230,11 @@
       </div>
     </div>
   </div>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-grip">파지 판정·예외 처리</a></p>
   </details>
 
   <details class="case is-mine"><summary><h3 id="case-retry">실패 단계 재실행과 복구 분리<span class="case-phase">구현</span></h3><span class="badge-team t-mine">본인 주 담당</span><span class="case-facts"><span class="cf"><b>계기</b><span>실패하면 공정 전체를 다시 시작 → 15초 가까운 나선 드립과 끝난 앞 단계까지 버림</span></span><span class="cf"><b>바꾼 구조</b><span>실패한 단계만 처음부터 다시 실행</span></span><span class="cf"><b>나눈 역할</b><span>현장 정리는 사람 · 재시도 여부는 작업자가 컨트롤박스 버튼으로</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-grip">파지 판정·예외 처리</a> <span class="sep">|</span> <a href="#impl-process">공정 순서 제어</a></p>
   <div class="case-steps">
     <div class="step">
       <h4 class="step-title">초기에 공정 전체를 다시 시작</h4>
@@ -275,9 +280,11 @@
     </div>
   </div>
   <p class="takeaway">이 경험으로 <strong>시스템이 자동으로 처리할 범위와 사람이 판단할 지점을 나누는 설계</strong>를 익혔습니다.</p>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-grip">파지 판정·예외 처리</a> <span class="sep">|</span> <a href="#impl-process">공정 순서 제어</a></p>
   </details>
 
   <details class="case is-mine"><summary><h3 id="case-env">작업 환경 구성 — 3D 모델(역설계)과 작업 환경 도면<span class="case-phase">구현</span></h3><span class="badge-team t-mine">본인 주 담당</span><span class="case-facts"><span class="cf"><b>계기</b><span>위치가 틀어질 때 대비 → 위치·치수 규격화</span></span><span class="cf"><b>한 일</b><span>SOLIDWORKS 3D 모델(역설계) → 작업 환경 도면 한 장</span></span><span class="cf"><b>담은 것</b><span>작업대 크기 · 공정 위치 5곳 · 로봇 작업 영역 · 그리퍼 치수와 물체별 벌림 폭</span></span><span class="cf"><b>쓰임</b><span>코드가 동작하는 환경 이해 · 도면 치수 ≠ 교시 좌표</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-env">작업 환경 구성</a></p>
   <div class="case-steps">
     <div class="step">
       <h4 class="step-title">블록으로 잡은 작업 환경</h4>
@@ -317,9 +324,11 @@
     </div>
   </div>
   <p class="takeaway">도면을 사후에 정리하며, <strong>처음부터 작업 환경 도면을 정하고 시작했다면 좋았겠다</strong>는 아쉬움을 남겼습니다.</p>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-env">작업 환경 구성</a></p>
   </details>
 
   <details class="case is-part"><summary><h3 id="case-topic">트레이 밸런싱에서 핸드드립으로 주제 변경<span class="case-phase">동기</span></h3><span class="badge-team t-part">팀 작업 참여</span><span class="case-facts"><span class="cf"><b>처음 주제</b><span>트레이 밸런싱(쟁반 위 컵의 무게중심 유지) — 7월 20~22일 검증, 저도 검증 코드 작성</span></span><span class="cf"><b>막힌 점</b><span>기울일 때 힘 계산값 변화 해석 · 그리퍼·쟁반·물체 무게 분리 측정</span></span><span class="cf"><b>결정</b><span>7월 23일 핸드드립 커피 자동화로 최종 주제 확정(팀)</span></span><span class="cf"><b>사후 분석</b><span>프로젝트 뒤 M0609 관절 토크 기반 힘 감지 원리 재탐구</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-process">공정 순서 제어</a></p>
   <ul class="phase-facts">
     <li><b>과제</b><span>ROS2를 활용한 로봇 자동화 공정 시스템 구현 프로젝트</span></li>
     <li><b>장비</b><span>Doosan M0609 협동로봇 · OnRobot RG2 그리퍼 · 카메라 없음</span></li>
@@ -379,9 +388,11 @@
     </div>
   </div>
   <p class="takeaway">이 경험과 사후 정리를 거치며, 구현 목표가 주어진 하드웨어와 일정 안에서 측정·제어 가능한 범위인지 <strong>작은 검증 코드로 먼저 짚어보고, 제어 연산에 앞서 힘 센싱 구조와 물리적 환경 조건부터 따져야 한다</strong>는 판단 기준을 세웠습니다.</p>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-process">공정 순서 제어</a></p>
   </details>
 
   <details class="case case-minor is-mine"><summary><h3 id="case-probe">힘 센서 접촉 탐지로 물체 중심 좌표 구하기(probe_grip)<span class="case-phase">구현</span></h3><span class="badge-team t-mine">개인 개발</span><span class="case-facts"><span class="cf"><b>범위</b><span>개인 개발 · 팀 제출본에 병합하지 않은 별개 모듈</span></span><span class="cf"><b>방법</b><span>엔드이펙터에 닿는 힘을 협동로봇 힘 센서로 감지 → 물체 중심 좌표 산출</span></span><span class="cf"><b>한 일</b><span>힘 측정 방식이 다른 접촉 탐지 4가지 · 각각 동작 확인</span></span><span class="cf"><b>조정</b><span>힘 센서 측정 방식·축 방향 숙지 → 작용 힘 조건 부호 조정</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-env">작업 환경 구성</a></p>
   <div class="case-steps">
     <div class="step">
       <h4 class="step-title">접촉으로 물체 중심 찾기</h4>
@@ -402,6 +413,7 @@
       </div>
     </div>
   </div>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-env">작업 환경 구성</a></p>
   </details>
 
 </section>

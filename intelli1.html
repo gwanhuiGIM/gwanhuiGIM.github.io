@@ -34,7 +34,7 @@
 </nav>
 
 <main class="case-layout outline">
-<p class="updated">Last modified <time datetime="2026-11-30">2026-11-30</time></p>
+<p class="updated">Last modified <time datetime="2026-12-03">2026-12-03</time></p>
 <section class="overview">
   <h2 id="overview">한눈에 보기</h2>
   <ul class="first-note phase-facts">
@@ -137,6 +137,7 @@
   </ul>
 
   <details class="case is-mine"><summary><h3 id="case-status">출동할 수 있는 로봇 가려내기<span class="case-phase">구현 · 문제해결</span></h3><span class="badge-team t-mine">본인 주 담당</span><span class="case-facts"><span class="cf"><b>목적</b><span>관제가 지금 움직일 수 있는 로봇을 알아야 가장 가까운 로봇을 보냄</span></span><span class="cf"><b>한 일</b><span>로봇이 원래 내보내는 표준 토픽 수신 = 생존 신호 · 위치 정보 없음 · 주행 프로그램 없음 → 출동 후보에서 제외</span></span><span class="cf"><b>현장 조정</b><span>Wi-Fi에서 오프라인으로 깜빡임 → 오프라인으로 보기까지 기다리는 시간 늘림</span></span><span class="cf"><b>결과</b><span>제외 이유를 관제 웹에 표시</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-dispatch">로봇 출동 관제</a></p>
   <div class="case-steps">
     <div class="step">
       <h4 class="step-title">토픽 수신을 생존 신호로</h4>
@@ -174,9 +175,11 @@
     </div>
   </div>
   <p class="takeaway">상태 판정의 기준은 로봇이 실제로 내보내는 신호에 두고, 그 기준이 <strong>현장 통신 조건에서 흔들리면 다시 맞춰야 한다</strong>는 것을 익혔습니다.</p>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-dispatch">로봇 출동 관제</a></p>
   </details>
 
   <details class="case is-part"><summary><h3 id="case-field">실물 주행 설정 조정<span class="case-phase">환경 준비 · 문제해결</span></h3><span class="badge-team t-part">구현 참여</span><span class="case-facts"><span class="cf"><b>문제 파트</b><span>실물 로봇 주행(Nav2)</span></span><span class="cf"><b>문제</b><span>새로 갱신한 장애물 지도에 갇혀 움직이지 못함</span></span><span class="cf"><b>해결</b><span>로봇 반경 · 장애물 주변 여유 거리 · 지도 갱신 주기 직접 조정(실물 전환 전체는 팀)</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-nav">위치 추정·자율주행</a></p>
   <div class="case-steps">
     <div class="step">
       <h4 class="step-title">로봇 반경과 여유 거리 설정</h4>
@@ -189,9 +192,11 @@
       </div>
     </div>
   </div>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-nav">위치 추정·자율주행</a></p>
   </details>
 
   <details class="case is-part"><summary><h3 id="case-message">지난 명령 걸러내기(구현은 공동작업)<span class="case-phase">구현</span></h3><span class="badge-team t-part">구현 참여</span><span class="case-facts"><span class="cf"><b>문제</b><span>마지막 명령을 남겨 두는 전달 방식 → 나중에 켜진 로봇이 끝난 상황의 좌표로 출동할 수 있음</span></span><span class="cf"><b>맡은 일</b><span>메시지 성격별 전달 방식(QoS) 나누기 설계에 직접 관여</span></span><span class="cf"><b>방법</b><span>명령에 보낸 시각 · 로봇 쪽에서 30초 지난 명령은 버림</span></span><span class="cf"><b>한계</b><span>보낸 시각이 없거나 읽지 못한 명령은 거르지 못함</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-dispatch">로봇 출동 관제</a></p>
   <div class="case-steps">
     <div class="step">
       <h4 class="step-title">보낸 시각과 30초 기준</h4>
@@ -206,9 +211,11 @@
       </div>
     </div>
   </div>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-dispatch">로봇 출동 관제</a></p>
   </details>
 
   <details class="case is-mine"><summary><h3 id="case-network">실행 도중 멈춤과 통신 분석<span class="case-phase">문제해결</span></h3><span class="badge-team t-mine">본인 주 담당</span><span class="case-facts"><span class="cf"><b>문제 파트</b><span>위치 추정·자율주행 통신</span></span><span class="cf"><b>문제</b><span>위치 추정·자율주행이 실행 도중 멈춤</span></span><span class="cf"><b>사후 분석</b><span>실행 도중 멈춤 → 부트캠프 뒤 원인 후보 정리 · 비교 실험 계획</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-nav">위치 추정·자율주행</a></p>
   <div class="case-steps">
     <div class="step">
       <h4 class="step-title">부트캠프 뒤 분석 과제</h4>
@@ -223,6 +230,7 @@
       </div>
     </div>
   </div>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-nav">위치 추정·자율주행</a></p>
   </details>
 </section>
 
