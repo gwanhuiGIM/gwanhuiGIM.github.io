@@ -319,7 +319,7 @@
   <p class="takeaway">도면을 사후에 정리하며, <strong>처음부터 작업 환경 도면을 정하고 시작했다면 좋았겠다</strong>는 아쉬움을 남겼습니다.</p>
   </details>
 
-  <details class="case is-part"><summary><h3 id="case-topic">트레이 밸런싱에서 핸드드립으로 주제 변경<span class="case-phase">동기</span></h3><span class="badge-team t-part">팀 작업 참여</span><span class="case-facts"><span class="cf"><b>처음 주제</b><span>트레이 밸런싱(쟁반 위 컵의 무게중심 유지) — 7월 20~22일 검증, 저도 검증 코드 작성</span></span><span class="cf"><b>막힌 점</b><span>기울일 때 힘 계산값 변화 해석 · 그리퍼·쟁반·물체 무게 분리 측정</span></span><span class="cf"><b>결정</b><span>7월 23일 핸드드립 커피 자동화로 최종 주제 확정(팀)</span></span></span></summary>
+  <details class="case is-part"><summary><h3 id="case-topic">트레이 밸런싱에서 핸드드립으로 주제 변경<span class="case-phase">동기</span></h3><span class="badge-team t-part">팀 작업 참여</span><span class="case-facts"><span class="cf"><b>처음 주제</b><span>트레이 밸런싱(쟁반 위 컵의 무게중심 유지) — 7월 20~22일 검증, 저도 검증 코드 작성</span></span><span class="cf"><b>막힌 점</b><span>기울일 때 힘 계산값 변화 해석 · 그리퍼·쟁반·물체 무게 분리 측정</span></span><span class="cf"><b>결정</b><span>7월 23일 핸드드립 커피 자동화로 최종 주제 확정(팀)</span></span><span class="cf"><b>사후 분석</b><span>프로젝트 뒤 M0609 관절 토크 기반 힘 감지 원리 재탐구</span></span></span></summary>
   <ul class="phase-facts">
     <li><b>과제</b><span>ROS2를 활용한 로봇 자동화 공정 시스템 구현 프로젝트</span></li>
     <li><b>장비</b><span>Doosan M0609 협동로봇 · OnRobot RG2 그리퍼 · 카메라 없음</span></li>
@@ -353,7 +353,7 @@
     <div class="step">
       <h4 class="step-title">사후 분석: 관절 토크로 힘 추정</h4>
       <div class="step-body">
-        <p>프로젝트가 끝난 뒤 ChatGPT에 직접 질문하며, 당시 왜 막혔는지 협동로봇의 힘 감지 원리부터 다시 정리했습니다. 처음에는 엔드이펙터에 걸리는 힘을 직접 측정한다고 생각했지만, M0609는 6개 관절 토크 센서 값에서 동역학 모델을 보상한 뒤 자코비안 역연산으로 TCP의 힘과 모멘트를 추정하는 구조였습니다. 그 결과 로봇 자세와 레버암에 따라 추정 품질이 달라지며, 긴 그리퍼에 무거운 쟁반을 단 구조는 긴 레버암과 하중 오프셋이 겹쳐 외력 추정에 불리한 조건이었던 것으로 이해하게 되었습니다.</p>
+        <p>프로젝트가 끝난 뒤에는 앞서 트레이 밸런싱에서 쟁반을 기울일 때 힘 계산값이 달라지는 이유를 해석하지 못했던 지점을 다시 짚고자 ChatGPT에 직접 질문하며, 협동로봇의 힘 감지 원리부터 정리했습니다. 처음에는 엔드이펙터에 걸리는 힘을 직접 측정한다고 생각했지만, M0609는 6개 관절 토크 센서 값에서 동역학 모델을 보상한 뒤 자코비안 역연산으로 TCP의 힘과 모멘트를 추정하는 구조였습니다. 그 결과 로봇 자세와 레버암에 따라 추정 품질이 달라지며, 긴 그리퍼에 무거운 쟁반을 단 구조는 긴 레버암과 하중 오프셋이 겹쳐 외력 추정에 불리한 조건이었던 것으로 이해하게 되었습니다.</p>
         <figure class="fig">
     <img src="images/cobot1/posture-comparison.jpg" alt="ChatGPT 생성 그림: 관절 토크 τext = J(q)^T Wext 식 아래 세 자세 비교. 왼쪽 비교적 유리한 자세(짧은 레버암, 자코비안 조건 양호, 외력 추정 안정적), 가운데 팔을 과도하게 편 자세(특이점 근처, 작은 외력에도 큰 관절 토크 변화, 추정 불안정), 오른쪽 긴 공구와 손목 꺾임(레버암 증가, 중력·관성 영향 큼, 모델 오차에 민감)" width="1200" height="900" loading="lazy">
     <figcaption class="muted">프로젝트 뒤 정리한 질문 기록에서 가져온 ChatGPT 생성 그림으로, 유리한 자세와 팔을 편 자세, 긴 공구와 손목 꺾임 같은 불리한 자세에 따른 외력 추정 품질을 비교한 개념도입니다.</figcaption>
@@ -371,9 +371,9 @@
       </div>
     </div>
     <div class="step">
-      <h4 class="step-title">과제 규모와 사흘 검증의 간극</h4>
+      <h4 class="step-title">사후 분석: 과제 규모와 사흘 검증</h4>
       <div class="step-body">
-        <p>같은 과제를 제대로 수행하는 기획안을 ChatGPT로 가늠해 보니, 자세 제어와 슬로싱 관측·궤적 비교까지 포함하면 수 주에서 12주 안팎의 단계별 일정이 필요한 수준이었습니다. 당시 팀이 사흘 안에 가능성을 검증해 보고 방향을 바꾼 선택은, 제한된 일정과 장비 조건 안에서 현실적인 판단이었다고 보게 되었습니다.</p>
+        <p>같은 과제를 제대로 수행하는 기획안을 ChatGPT로 가늠해 보니, 자세 제어와 슬로싱 관측·궤적 비교까지 포함하면 수 주에서 12주 안팎의 단계별 일정이 필요한 수준이었습니다. 이 비교를 통해 사흘이라는 검증 기간과 본래 과제 규모 사이의 간극을 확인했고, 이후 협동로봇 과제를 볼 때 구현 범위와 필요한 지식·일정을 먼저 가늠하는 감각을 얻었습니다.</p>
         <p class="muted">전체 질문과 답변은 로보틱스 학습 기록 사이트의 <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-joint-torque-force-sensing.html">M0609 힘·토크 센싱 원리</a>, <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-posture-gravity-compensation.html">자세별 외력 추정 비교</a>, <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-tray-leveling-sloshing.html">슬로싱과 실환경 구성</a>, <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-liquid-transport-project-plan.html">액체 운반 프로젝트 기획</a> 글에 정리해 두었습니다.</p>
       </div>
     </div>
