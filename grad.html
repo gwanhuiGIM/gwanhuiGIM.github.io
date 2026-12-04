@@ -32,7 +32,7 @@
 </nav>
 
 <main class="case-layout outline">
-<p class="updated">Last modified <time datetime="2026-12-03">2026-12-03</time></p>
+<p class="updated">Last modified <time datetime="2026-12-04">2026-12-04</time></p>
 <section class="overview">
   <h2 id="overview">한눈에 보기</h2>
   <ul class="first-note phase-facts">
@@ -42,13 +42,13 @@
   <div class="role-map" id="role-map" role="group" aria-label="회로 구성도·팀 통합 코드 흐름 위에 표시한 제 담당 지점">
     <p class="role-map-title">설계 흐름에서 제가 맡은 지점 <span>상자를 누르면 기술 설명으로, 아래 번호는 담당 내용 사례로 이동합니다</span></p>
     <div class="pipe role-pipe">
-      <div class="pipe-col"><span class="pipe-tag">발사·착수</span><div class="pipe-box"><a class="rm-main" href="#impl-launch">발사장치로 물에 던져 넣기</a><span class="badge-team rm-badge t-team">팀 담당</span><span class="rm-cases"><a class="rm-case" href="#case-improve" title="시제품 한계 분석과 2차 개선">05</a> · <a class="rm-case" href="#case-test" title="작동 순서와 야외 발사·비거리 시험">06</a></span></div><div class="pipe-box"><a class="rm-main" href="#impl-design">선체와 발사장치 설계</a><span class="badge-team rm-badge t-team">팀 담당</span><span class="rm-cases"><a class="rm-case" href="#case-drive" title="구동 방식 결정과 좌우 모터 차동 제어">02</a> · <a class="rm-case" href="#case-hull" title="선체 제작과 부위별 방수 · 침수 대비">04</a></span></div></div>
+      <div class="pipe-col"><span class="pipe-tag">발사·착수</span><div class="pipe-box"><a class="rm-main" href="#impl-launch">발사장치로 물에 던져 넣기</a><span class="badge-team rm-badge t-team">팀 담당</span><span class="rm-cases"><a class="rm-case" href="#case-improve" title="시제품 한계 분석과 2차 개선">05</a> · <a class="rm-case" href="#case-test" title="작동 순서와 야외 발사·비거리 시험">03</a></span></div><div class="pipe-box"><a class="rm-main" href="#impl-design">선체와 발사장치 설계</a><span class="badge-team rm-badge t-team">팀 담당</span><span class="rm-cases"><a class="rm-case" href="#case-drive" title="구동 방식 결정과 좌우 모터 차동 제어">02</a> · <a class="rm-case" href="#case-hull" title="선체 제작과 부위별 방수 · 침수 대비">04</a></span></div></div>
       <div class="pipe-arrow" aria-hidden="true">→</div>
       <div class="pipe-col"><span class="pipe-tag">입력</span><div class="pipe-box">열화상 센서<small>8×8 온도값</small></div><div class="pipe-box">조종 신호 수신기<small>무선 조종기(RC)</small></div></div>
       <div class="pipe-arrow" aria-hidden="true">→</div>
-      <div class="pipe-col"><span class="pipe-tag">아두이노 한 장</span><div class="pipe-box mine part"><a class="rm-main" href="#impl-circuit">아두이노 한 장의 회로 구성</a><span class="badge-team rm-badge t-part">구현 참여</span><span class="rm-cases"><a class="rm-case" href="#case-circuit" title="아두이노 회로 구성">01</a> · <a class="rm-case" href="#case-merge" title="부품별 코드 점검과 단일 보드 통합">03</a></span></div><div class="pipe-box">열별 최댓값 → 방향<small>팀</small></div></div>
+      <div class="pipe-col"><span class="pipe-tag">아두이노 한 장</span><div class="pipe-box mine part"><a class="rm-main" href="#impl-circuit">아두이노 한 장의 회로 구성</a><span class="badge-team rm-badge t-part">구현 참여</span><span class="rm-cases"><a class="rm-case" href="#case-circuit" title="아두이노 회로 구성">01</a> · <a class="rm-case" href="#case-merge" title="부품별 코드 점검과 단일 보드 통합">06</a></span></div><div class="pipe-box">열별 최댓값 → 방향<small>팀</small></div></div>
       <div class="pipe-arrow" aria-hidden="true">→</div>
-      <div class="pipe-col"><span class="pipe-tag">구동</span><div class="pipe-box mine part"><a class="rm-main" href="#impl-heat">열원 쪽으로 스스로 방향 틀기</a><small>좌우 PWM 출력 배분</small><span class="badge-team rm-badge t-part">구현 참여</span><span class="rm-cases"><a class="rm-case" href="#case-drive" title="구동 방식 결정과 좌우 모터 차동 제어">02</a></span></div><div class="pipe-box mine part"><a class="rm-main" href="#impl-rc">조종기로 직접 몰기</a><span class="badge-team rm-badge t-part">구현 참여</span><span class="rm-cases"><a class="rm-case" href="#case-drive" title="구동 방식 결정과 좌우 모터 차동 제어">02</a> · <a class="rm-case" href="#case-merge" title="부품별 코드 점검과 단일 보드 통합">03</a></span></div><div class="pipe-box">좌우 DC 모터</div></div>
+      <div class="pipe-col"><span class="pipe-tag">구동</span><div class="pipe-box mine part"><a class="rm-main" href="#impl-heat">열원 쪽으로 스스로 방향 틀기</a><small>좌우 PWM 출력 배분</small><span class="badge-team rm-badge t-part">구현 참여</span><span class="rm-cases"><a class="rm-case" href="#case-drive" title="구동 방식 결정과 좌우 모터 차동 제어">02</a></span></div><div class="pipe-box mine part"><a class="rm-main" href="#impl-rc">조종기로 직접 몰기</a><span class="badge-team rm-badge t-part">구현 참여</span><span class="rm-cases"><a class="rm-case" href="#case-drive" title="구동 방식 결정과 좌우 모터 차동 제어">02</a> · <a class="rm-case" href="#case-merge" title="부품별 코드 점검과 단일 보드 통합">06</a></span></div><div class="pipe-box">좌우 DC 모터</div></div>
     </div>
     <div class="pipe role-pipe" style="margin-top:10px"><div class="pipe-col"><span class="pipe-tag">흐름 밖</span><div class="pipe-box mine"><a class="rm-main" href="#impl-design">부품 도면</a><small>도면 구현 · 규격 · 기입</small><span class="badge-team rm-badge t-mine">본인 주 담당</span></div></div><div class="pipe-col"><span class="pipe-tag">&nbsp;</span><div class="pipe-box mine"><a class="rm-main" href="#fig-claims">청구항 작성</a><small>프로젝트 기능명세 정리 및 강조용</small><span class="badge-team rm-badge t-mine">본인 담당</span></div></div></div>
   </div>
@@ -101,7 +101,7 @@
   </details>
 
   <details class="impl is-part" id="impl-circuit">
-  <summary><span class="badge-team t-part">구현 참여</span><h3>아두이노 한 장의 회로 구성 <span class="impl-sub">(Arduino Uno · L298N 모터 드라이버 · 7.4V 배터리)</span></h3><span class="impl-jump">담당 내용 <a href="#case-circuit">01 아두이노 회로 구성</a><a href="#case-merge">03 부품별 코드 점검과 단일 보드 통합</a></span></summary>
+  <summary><span class="badge-team t-part">구현 참여</span><h3>아두이노 한 장의 회로 구성 <span class="impl-sub">(Arduino Uno · L298N 모터 드라이버 · 7.4V 배터리)</span></h3><span class="impl-jump">담당 내용 <a href="#case-circuit">01 아두이노 회로 구성</a><a href="#case-merge">06 부품별 코드 점검과 단일 보드 통합</a></span></summary>
   <p>팀은 아두이노 보드 한 장에 열화상 센서, 조종 신호 수신기, 모터 드라이버, 7.4V 배터리를 잇는 회로를 구성했고, 저는 그중 모터 드라이버 회로 구성을 맡았습니다. 3D 모델에서 모터·센서 홀더 배치와 부품 간섭을 확인해, 보드와 모터 드라이버가 좁은 선체 안에 들어가도록 배선을 꾸렸습니다.</p>
   <ul class="phase-facts">
     <li><b>입력</b><span>열화상 센서(AMG8833, I2C) · 조종 신호 수신기(RC 3채널)</span></li>
@@ -134,7 +134,7 @@
   </details>
 
   <details class="impl is-part" id="impl-rc">
-  <summary><span class="badge-team t-part">구현 참여</span><h3>조종기로 직접 몰기 <span class="impl-sub">(RC 송수신기)</span></h3><span class="impl-jump">담당 내용 <a href="#case-drive">02 구동 방식 결정과 좌우 모터 차동 제어</a><a href="#case-merge">03 부품별 코드 점검과 단일 보드 통합</a></span></summary>
+  <summary><span class="badge-team t-part">구현 참여</span><h3>조종기로 직접 몰기 <span class="impl-sub">(RC 송수신기)</span></h3><span class="impl-jump">담당 내용 <a href="#case-drive">02 구동 방식 결정과 좌우 모터 차동 제어</a><a href="#case-merge">06 부품별 코드 점검과 단일 보드 통합</a></span></summary>
   <p>팀은 무선 조종기(RC)의 신호로 좌우 모터를 움직여, 사람이 보트를 직접 몰 수 있는 수동 조종을 구현했고 저도 함께 참여했습니다. 팀이 함께 통합한 코드 기준으로는 조종 신호가 들어오면 수동 조종, 신호가 없으면 열원 자동 추적으로 나뉩니다.</p>
   <div class="pipe" role="img" aria-label="도식(팀 통합 코드 기준): 조종 신호 수신기의 신호가 있으면 수동 조종, 없으면 열원 자동 추적으로 나뉘고, 두 경우 모두 좌우 모터를 움직이는 흐름">
     <div class="pipe-col"><span class="pipe-tag">입력</span><div class="pipe-box">조종 신호 수신기<small>무선 조종기(RC)</small></div></div>
@@ -146,7 +146,7 @@
   </details>
 
   <details class="impl is-team" id="impl-launch">
-  <summary><span class="badge-team t-team">팀 담당</span><h3>발사장치로 물에 던져 넣기 <span class="impl-sub">(스프링·방아쇠 발사장치)</span></h3><span class="impl-jump">담당 내용 <a href="#case-improve">05 시제품 한계 분석과 2차 개선</a><a href="#case-test">06 작동 순서와 야외 발사·비거리 시험</a></span></summary>
+  <summary><span class="badge-team t-team">팀 담당</span><h3>발사장치로 물에 던져 넣기 <span class="impl-sub">(스프링·방아쇠 발사장치)</span></h3><span class="impl-jump">담당 내용 <a href="#case-test">03 작동 순서와 야외 발사·비거리 시험</a><a href="#case-improve">05 시제품 한계 분석과 2차 개선</a></span></summary>
   <p>팀은 사람이 들고 방아쇠로 쏘는 발사장치를 만들어, 보트를 익수자 근처 물 위로 날려 보내도록 했습니다. 팀이 정리한 작동 순서는 아래와 같습니다.</p>
   <div class="pipe" role="img" aria-label="도식: 팀이 정리한 작동 순서 — 발사장치로 발사, 착수, 익수자 쪽 자동 이동, 거리가 멀면 조종기로 수동 주행, 구조 종료나 돌발 상황 시 정지">
     <div class="pipe-col"><span class="pipe-tag">발사</span><div class="pipe-box">발사장치<small>발사체 장착 후 발사</small></div></div>
@@ -233,19 +233,32 @@
   </details>
 
   <details class="case is-part">
-  <summary><h3 id="case-merge">부품별 코드 점검과 단일 보드 통합<span class="case-phase">구현</span></h3><span class="badge-team t-part">구현 참여</span><span class="case-facts"><span class="cf"><b>막힌 점(팀)</b><span>따로 짠 센서 · 조종 · 모터 코드를 아두이노 한 장에 합치기</span></span><span class="cf"><b>방법(팀)</b><span>단계를 나눠 점검 · 센서 신호를 시리얼 통신으로 먼저 확인 → 모터 코드와 결합</span></span><span class="cf"><b>맡은 일</b><span>기존 조종 · 모터 코드 재점검</span></span><span class="cf"><b>결과(팀)</b><span>바로 앞 1m 정도 거리의 열원 탐지 확인</span></span></span></summary>
-  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-circuit">아두이노 회로 구성</a> <span class="sep">|</span> <a href="#impl-rc">RC 수동 조종</a></p>
+  <summary><h3 id="case-test">작동 순서와 야외 발사·비거리 시험<span class="case-phase">구현</span></h3><span class="badge-team t-part">팀 작업 참여</span><span class="case-facts"><span class="cf"><b>무엇</b><span>발사 → 착수 → 자동 이동 → 수동 주행 전환 → 정지 작동 순서 정리</span></span><span class="cf"><b>결과(팀)</b><span>야외 발사 시험에서 실측 약 9m 비거리 · 수상 구동 · 비거리 · 자율주행 시험 영상</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-launch">발사장치</a></p>
   <div class="case-steps">
     <div class="step">
-      <h4 class="step-title">시리얼 통신으로 먼저 확인</h4>
+      <h4 class="step-title">발사부터 정지까지 작동 순서와 비거리 시험</h4>
       <div class="step-body">
-        <p>팀은 코드를 합치다 막히자 문제를 한꺼번에 해결하려 하지 않고 단계를 나누어 점검했고, 저는 기존 조종·모터 코드부터 다시 점검했습니다. 팀은 센서 신호를 시리얼 통신(보드의 값을 PC 화면으로 받아 보는 통신)으로 먼저 확인한 뒤 모터 코드와 합쳤습니다.</p>
-        <figure data-rep class="fig" id="fig-rc"><img class="narrow" src="images/grad/rc-receiver-output.jpg" alt="무선 조종기 사진 위에 레버·버튼별 수신기 출력값을 적은 도식" width="493" height="367" loading="lazy"><figcaption class="muted">예시: 팀이 정리한 무선 조종기(RC) 레버·버튼별 수신기 출력값</figcaption></figure>
+        <p>팀은 발사체를 발사장치에 장착해 발사하고 착수 후 익수자 쪽으로 자동 이동하며, 거리가 멀면 조종기로 수동 주행으로 전환하고 구조 종료나 돌발 상황 시 정지하는 순서로 작동 과정을 정리했습니다. 팀은 야외 발사 시험에서 실측 약 9m의 비거리를 확인했고, 수상 구동·비거리·자율주행 시험 영상을 남겼습니다.</p>
+        <div class="fig-pair">
+      <figure data-env data-rep class="fig"><img src="images/grad/projectile-on-water.jpg" alt="물 위에 뜬 발사체와 노란 구명튜브" width="1050" height="547" loading="lazy"><figcaption class="muted">예시: 착수 뒤 물 위에 뜬 발사체와 구명튜브</figcaption></figure>
+      <figure class="fig"><img src="images/grad/rc-controller.jpg" alt="물가에서 두 손으로 잡은 무선 조종기" width="1050" height="537" loading="lazy"><figcaption class="muted">예시: 수동 주행에 쓰는 무선 조종기</figcaption></figure>
+    </div>
+        <div class="fig-pair">
+      <figure class="fig"><img src="images/grad/projectile-before-launch.jpg" alt="구명튜브를 단 발사체를 두 손으로 든 모습(얼굴 안 보임)" width="1050" height="383" loading="lazy"><figcaption class="muted">예시: 착수 전 구명튜브를 단 발사체</figcaption></figure>
+      <figure data-rep class="fig"><img src="images/grad/launch-pose.jpg" alt="물가 바위 위에서 발사장치를 겨누는 사람의 뒷모습" width="900" height="1200" loading="lazy"><figcaption class="muted">예시: 발사 직전 발사장치를 든 모습</figcaption></figure>
+    </div>
+        <figure class="fig">
+      <video controls muted loop playsinline preload="none" poster="images/grad/grad_launch_poster.jpg" width="710" height="402" aria-label="야외에서 헬멧을 쓴 사람이 발사장치를 겨누는 비거리 시험 영상">
+        <source src="images/grad/grad_launch.mp4" type="video/mp4">
+      </video>
+      <figcaption class="muted">야외 비거리 시험 영상 (무음, 약 9초)</figcaption>
+    </figure>
+        <figure class="fig wide"><img src="images/grad/rescue-flow-chart.jpg" alt="자율주행 MODE, 수동조작 MODE, 정지로 이어지는 구조 작동 순서도" width="817" height="483" loading="lazy"><figcaption class="muted">예시: 팀이 정리한 구조 작동 순서도</figcaption></figure>
       </div>
     </div>
   </div>
-  <p class="takeaway">복합적인 문제가 발생했을 때 전체를 한 번에 합치기보다 <strong>모듈별 동작과 신호를 먼저 분리해 확인한 뒤 순서대로 합치는</strong> 작업 순서의 중요성을 익혔습니다.</p>
-  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-circuit">아두이노 회로 구성</a> <span class="sep">|</span> <a href="#impl-rc">RC 수동 조종</a></p>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-launch">발사장치</a></p>
   </details>
 
   <details class="case is-part">
@@ -310,32 +323,19 @@
   </details>
 
   <details class="case is-part">
-  <summary><h3 id="case-test">작동 순서와 야외 발사·비거리 시험<span class="case-phase">구현</span></h3><span class="badge-team t-part">팀 작업 참여</span><span class="case-facts"><span class="cf"><b>무엇</b><span>발사 → 착수 → 자동 이동 → 수동 주행 전환 → 정지 작동 순서 정리</span></span><span class="cf"><b>결과(팀)</b><span>야외 발사 시험에서 실측 약 9m 비거리 · 수상 구동 · 비거리 · 자율주행 시험 영상</span></span></span></summary>
-  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-launch">발사장치</a></p>
+  <summary><h3 id="case-merge">부품별 코드 점검과 단일 보드 통합<span class="case-phase">구현</span></h3><span class="badge-team t-part">구현 참여</span><span class="case-facts"><span class="cf"><b>막힌 점(팀)</b><span>따로 짠 센서 · 조종 · 모터 코드를 아두이노 한 장에 합치기</span></span><span class="cf"><b>방법(팀)</b><span>단계를 나눠 점검 · 센서 신호를 시리얼 통신으로 먼저 확인 → 모터 코드와 결합</span></span><span class="cf"><b>맡은 일</b><span>기존 조종 · 모터 코드 재점검</span></span><span class="cf"><b>결과(팀)</b><span>바로 앞 1m 정도 거리의 열원 탐지 확인</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-circuit">아두이노 회로 구성</a> <span class="sep">|</span> <a href="#impl-rc">RC 수동 조종</a></p>
   <div class="case-steps">
     <div class="step">
-      <h4 class="step-title">발사부터 정지까지 작동 순서와 비거리 시험</h4>
+      <h4 class="step-title">시리얼 통신으로 먼저 확인</h4>
       <div class="step-body">
-        <p>팀은 발사체를 발사장치에 장착해 발사하고 착수 후 익수자 쪽으로 자동 이동하며, 거리가 멀면 조종기로 수동 주행으로 전환하고 구조 종료나 돌발 상황 시 정지하는 순서로 작동 과정을 정리했습니다. 팀은 야외 발사 시험에서 실측 약 9m의 비거리를 확인했고, 수상 구동·비거리·자율주행 시험 영상을 남겼습니다.</p>
-        <div class="fig-pair">
-      <figure data-env data-rep class="fig"><img src="images/grad/projectile-on-water.jpg" alt="물 위에 뜬 발사체와 노란 구명튜브" width="1050" height="547" loading="lazy"><figcaption class="muted">예시: 착수 뒤 물 위에 뜬 발사체와 구명튜브</figcaption></figure>
-      <figure class="fig"><img src="images/grad/rc-controller.jpg" alt="물가에서 두 손으로 잡은 무선 조종기" width="1050" height="537" loading="lazy"><figcaption class="muted">예시: 수동 주행에 쓰는 무선 조종기</figcaption></figure>
-    </div>
-        <div class="fig-pair">
-      <figure class="fig"><img src="images/grad/projectile-before-launch.jpg" alt="구명튜브를 단 발사체를 두 손으로 든 모습(얼굴 안 보임)" width="1050" height="383" loading="lazy"><figcaption class="muted">예시: 착수 전 구명튜브를 단 발사체</figcaption></figure>
-      <figure data-rep class="fig"><img src="images/grad/launch-pose.jpg" alt="물가 바위 위에서 발사장치를 겨누는 사람의 뒷모습" width="900" height="1200" loading="lazy"><figcaption class="muted">예시: 발사 직전 발사장치를 든 모습</figcaption></figure>
-    </div>
-        <figure class="fig">
-      <video controls muted loop playsinline preload="none" poster="images/grad/grad_launch_poster.jpg" width="710" height="402" aria-label="야외에서 헬멧을 쓴 사람이 발사장치를 겨누는 비거리 시험 영상">
-        <source src="images/grad/grad_launch.mp4" type="video/mp4">
-      </video>
-      <figcaption class="muted">야외 비거리 시험 영상 (무음, 약 9초)</figcaption>
-    </figure>
-        <figure class="fig wide"><img src="images/grad/rescue-flow-chart.jpg" alt="자율주행 MODE, 수동조작 MODE, 정지로 이어지는 구조 작동 순서도" width="817" height="483" loading="lazy"><figcaption class="muted">예시: 팀이 정리한 구조 작동 순서도</figcaption></figure>
+        <p>팀은 코드를 합치다 막히자 문제를 한꺼번에 해결하려 하지 않고 단계를 나누어 점검했고, 저는 기존 조종·모터 코드부터 다시 점검했습니다. 팀은 센서 신호를 시리얼 통신(보드의 값을 PC 화면으로 받아 보는 통신)으로 먼저 확인한 뒤 모터 코드와 합쳤습니다.</p>
+        <figure data-rep class="fig" id="fig-rc"><img class="narrow" src="images/grad/rc-receiver-output.jpg" alt="무선 조종기 사진 위에 레버·버튼별 수신기 출력값을 적은 도식" width="493" height="367" loading="lazy"><figcaption class="muted">예시: 팀이 정리한 무선 조종기(RC) 레버·버튼별 수신기 출력값</figcaption></figure>
       </div>
     </div>
   </div>
-  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-launch">발사장치</a></p>
+  <p class="takeaway">복합적인 문제가 발생했을 때 전체를 한 번에 합치기보다 <strong>모듈별 동작과 신호를 먼저 분리해 확인한 뒤 순서대로 합치는</strong> 작업 순서의 중요성을 익혔습니다.</p>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-circuit">아두이노 회로 구성</a> <span class="sep">|</span> <a href="#impl-rc">RC 수동 조종</a></p>
   </details>
 
 </section>

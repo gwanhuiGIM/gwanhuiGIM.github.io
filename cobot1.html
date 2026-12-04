@@ -34,7 +34,7 @@
 </nav>
 
 <main class="case-layout outline">
-<p class="updated">Last modified <time datetime="2026-12-03">2026-12-03</time></p>
+<p class="updated">Last modified <time datetime="2026-12-04">2026-12-04</time></p>
 <section class="overview">
   <h2 id="overview">한눈에 보기</h2>
   <ul class="first-note phase-facts">
@@ -59,7 +59,7 @@
     <div class="pipe role-pipe">
       <div class="pipe-col"><span class="pipe-tag">준비</span><div class="pipe-box mine part"><a class="rm-main" href="#impl-env">로봇 팔·그리퍼·작업 환경</a><span class="badge-team rm-badge t-part">구현 참여</span></div></div>
       <div class="pipe-col"><span class="pipe-tag">입력</span><div class="pipe-box"><a class="rm-main" href="#impl-ui">작업자 입력과 진행 화면</a><span class="badge-team rm-badge t-team">팀 담당</span></div></div>
-      <div class="pipe-col"><span class="pipe-tag">예외 처리 (모든 단계)</span><div class="pipe-box mine"><a class="rm-main" href="#impl-grip">그리퍼 파지 판정·이상 감시</a><span class="badge-team rm-badge t-mine">본인 주 담당</span><span class="rm-cases"><a class="rm-case" href="#case-grip" title="물체 잡힘 판정">01</a> · <a class="rm-case" href="#case-watchdog" title="그리퍼 신호 끊김 감시">02</a></span></div><div class="pipe-box mine"><a class="rm-main" href="#impl-grip">실패 단계 재실행</a><span class="badge-team rm-badge t-mine">본인 주 담당</span><span class="rm-cases"><a class="rm-case" href="#case-retry" title="실패 단계 재실행과 복구 분리">03</a></span></div></div>
+      <div class="pipe-col"><span class="pipe-tag">예외 처리 (모든 단계)</span><div class="pipe-box mine"><a class="rm-main" href="#impl-grip">그리퍼 파지 판정·이상 감시</a><span class="badge-team rm-badge t-mine">본인 주 담당</span><span class="rm-cases"><a class="rm-case" href="#case-grip" title="물체 잡힘 판정">02</a> · <a class="rm-case" href="#case-watchdog" title="그리퍼 신호 끊김 감시">03</a></span></div><div class="pipe-box mine"><a class="rm-main" href="#impl-grip">실패 단계 재실행</a><span class="badge-team rm-badge t-mine">본인 주 담당</span><span class="rm-cases"><a class="rm-case" href="#case-retry" title="실패 단계 재실행과 복구 분리">05</a></span></div></div>
     </div>
     <div class="pipe role-pipe">
       <div class="pipe-col"><span class="pipe-tag">흐름 밖</span><div class="pipe-box mine"><a class="rm-main" href="#case-env">작업 환경 도면(SOLIDWORKS 3D 모델 바탕)</a><span class="badge-team rm-badge t-mine">본인 주 담당</span><span class="rm-cases"><a class="rm-case" href="#case-env" title="작업 환경 구성 — 3D 모델(역설계)과 작업 환경 도면">04</a></span></div></div>
@@ -109,7 +109,7 @@
   </details>
 
   <details class="impl is-mine" id="impl-grip">
-  <summary><span class="badge-team t-mine">본인 주 담당</span><h3>그리퍼 파지 판정과 예외 처리 <span class="impl-sub">(잡힘 신호·손가락 위치·힘)</span></h3><span class="impl-jump">담당 내용 <a href="#case-grip">01 물체 잡힘 판정</a><a href="#case-watchdog">02 그리퍼 신호 끊김 감시</a><a href="#case-retry">03 실패 단계 재실행과 복구 분리</a></span></summary>
+  <summary><span class="badge-team t-mine">본인 주 담당</span><h3>그리퍼 파지 판정과 예외 처리 <span class="impl-sub">(잡힘 신호·손가락 위치·힘)</span></h3><span class="impl-jump">담당 내용 <a href="#case-grip">02 물체 잡힘 판정</a><a href="#case-watchdog">03 그리퍼 신호 끊김 감시</a><a href="#case-retry">05 실패 단계 재실행과 복구 분리</a></span></summary>
   <p>저는 그리퍼 파지 판정·예외 처리(공동작업)를 맡았습니다.</p>
   <div class="pipe" role="img" aria-label="도식: 그리퍼 신호(잡힘 신호, 손가락 위치, 힘)로 잡힘 여부를 판정하고, 신호가 1초 넘게 끊기면 로봇 정지를 요청하며, 파지에 실패하면 실패한 단계만 작업자 버튼으로 다시 실행하는 흐름">
     <div class="pipe-col"><span class="pipe-tag">입력</span><div class="pipe-box">그리퍼 신호<small>잡힘 신호 · 손가락 위치 · 힘</small></div></div>
@@ -125,7 +125,7 @@
   </details>
 
   <details class="impl is-part" id="impl-process">
-  <summary><span class="badge-team t-part">구현 참여</span><h3>카메라 없이 이어지는 5단계 공정 <span class="impl-sub">(교시 좌표, 힘·접점 신호)</span></h3><span class="impl-jump">담당 내용 <a href="#case-topic">05 주제 변경</a><a href="#case-retry">03 실패 단계 재실행</a></span></summary>
+  <summary><span class="badge-team t-part">구현 참여</span><h3>카메라 없이 이어지는 5단계 공정 <span class="impl-sub">(교시 좌표, 힘·접점 신호)</span></h3><span class="impl-jump">담당 내용 <a href="#case-topic">01 주제 변경</a><a href="#case-retry">05 실패 단계 재실행</a></span></summary>
   <div class="pipe" role="img" aria-label="도식: 컨트롤박스 버튼으로 원두를 고르면 원두 계량, 분쇄, 필터 투입, 나선 드립, 서빙 순서로 이어지는 공정">
     <div class="pipe-col"><div class="pipe-box">원두 선택<small>컨트롤박스 버튼</small></div></div>
     <div class="pipe-arrow" aria-hidden="true">→</div>
@@ -170,6 +170,70 @@
 
 <section>
   <h2 id="process">담당 내용 <span class="h2-hint">각 번호를 펼치면 사진과 함께 자세한 설명이 나옵니다.</span></h2>
+  <details class="case is-part"><summary><h3 id="case-topic">트레이 밸런싱에서 핸드드립으로 주제 변경<span class="case-phase">동기</span></h3><span class="badge-team t-part">팀 작업 참여</span><span class="case-facts"><span class="cf"><b>처음 주제</b><span>트레이 밸런싱(쟁반 위 컵의 무게중심 유지) — 7월 20~22일 검증, 저도 검증 코드 작성</span></span><span class="cf"><b>막힌 점</b><span>기울일 때 힘 계산값 변화 해석 · 그리퍼·쟁반·물체 무게 분리 측정</span></span><span class="cf"><b>결정</b><span>7월 23일 핸드드립 커피 자동화로 최종 주제 확정(팀)</span></span><span class="cf"><b>사후 분석</b><span>프로젝트 뒤 M0609 관절 토크 기반 힘 감지 원리 재탐구</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-process">공정 순서 제어</a></p>
+  <ul class="phase-facts">
+    <li><b>과제</b><span>ROS2를 활용한 로봇 자동화 공정 시스템 구현 프로젝트</span></li>
+    <li><b>장비</b><span>Doosan M0609 협동로봇 · OnRobot RG2 그리퍼 · 카메라 없음</span></li>
+    <li><b>주제 기준</b><span>카메라 없이 구현 가능 · 실생활 적용 · 다양한 단계</span></li>
+  </ul>
+  <div class="case-steps">
+    <div class="step">
+      <h4 class="step-title">트레이 밸런싱 사흘간 검증</h4>
+      <div class="step-body">
+        <p>과정에서 주어진 과제는 ROS 2를 활용한 로봇 자동화 공정 구현이었습니다. 팀은 먼저 트레이 밸런싱을 7월 20일부터 사흘간 검증했고, 저도 가능성을 검증하는 코드를 직접 짰습니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <h4 class="step-title">해석·측정하지 못한 힘과 무게중심</h4>
+      <div class="step-body">
+        <p>하지만 긴 그리퍼와 무거운 쟁반이 이어진 구조에서 쟁반을 기울일 때 힘 계산값이 달라지는 이유를 해석하지 못했고, 그리퍼·쟁반·물체의 무게와 무게중심 변화를 나누어 측정하지도 못했습니다. 힘 감지 원리와 관성을 다룰 이론적 배경이 부족하고 기간도 짧아, 확신 없이 추가 센서를 붙여 보완하기도 어려웠습니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <h4 class="step-title">카메라 없이 구현할 공정 후보 검토</h4>
+      <div class="step-body">
+        <p>팀은 카메라 없이 구현할 수 있는 공정 후보들을 검토한 끝에, 실생활에 적용할 수 있고 다양한 단계를 다룰 수 있는 핸드드립 커피로 7월 23일에 최종 주제를 확정했습니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <h4 class="step-title">평가 기준 표현과 멘토 질문</h4>
+      <div class="step-body">
+        <p>급하게 정한 주제라 팀은 바꾼 주제를 평가 기준에 맞게 어떻게 표현하고 협동로봇을 어떻게 프로그래밍할지 멘토에게 물었고, 이후 접촉 감지와 물체 잡힘 판단, 나선 동작 구현으로 빠르게 이어 갔습니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <h4 class="step-title">사후 분석: 관절 토크로 힘 추정</h4>
+      <div class="step-body">
+        <p>프로젝트가 끝난 뒤에는 앞서 트레이 밸런싱에서 쟁반을 기울일 때 힘 계산값이 달라지는 이유를 해석하지 못했던 지점을 다시 짚고자 ChatGPT에 직접 질문하며, 협동로봇의 힘 감지 원리부터 정리했습니다. 처음에는 엔드이펙터에 걸리는 힘을 직접 측정한다고 생각했지만, M0609는 6개 관절 토크 센서 값에서 동역학 모델을 보상한 뒤 자코비안 역연산으로 TCP의 힘과 모멘트를 추정하는 구조였습니다. 그 결과 로봇 자세와 레버암에 따라 추정 품질이 달라지며, 긴 그리퍼에 무거운 쟁반을 단 구조는 긴 레버암과 하중 오프셋이 겹쳐 외력 추정에 불리한 조건이었던 것으로 이해하게 되었습니다.</p>
+        <figure class="fig">
+    <img src="images/cobot1/posture-comparison.jpg" alt="ChatGPT 생성 그림: 관절 토크 τext = J(q)^T Wext 식 아래 세 자세 비교. 왼쪽 비교적 유리한 자세(짧은 레버암, 자코비안 조건 양호, 외력 추정 안정적), 가운데 팔을 과도하게 편 자세(특이점 근처, 작은 외력에도 큰 관절 토크 변화, 추정 불안정), 오른쪽 긴 공구와 손목 꺾임(레버암 증가, 중력·관성 영향 큼, 모델 오차에 민감)" width="1200" height="900" loading="lazy">
+    <figcaption class="muted">프로젝트 뒤 정리한 질문 기록에서 가져온 ChatGPT 생성 그림으로, 유리한 자세와 팔을 편 자세, 긴 공구와 손목 꺾임 같은 불리한 자세에 따른 외력 추정 품질을 비교한 개념도입니다.</figcaption>
+  </figure>
+      </div>
+    </div>
+    <div class="step">
+      <h4 class="step-title">사후 분석: 계산보다 환경 구성</h4>
+      <div class="step-body">
+        <p>이어서 중력 보상으로 쟁반 수평을 유지하려던 접근도 다시 짚어 보았습니다. 저는 질문에서 연산을 최적화하더라도 실제 환경 구성으로 보조하지 않으면 쏟아짐을 막기 어려워 보인다고 짚었고, 답변은 중력 보상, 수평 유지, 내용물 출렁임 억제가 각각 다른 제어 문제이며 가감속·저크 제한과 트레이 고정 같은 기구적 안정화가 우선이라는 결론으로 이어졌습니다. 이 정리를 통해 협동로봇을 다룰 때는 제어 연산에 앞서 물리적 작업 환경과 궤적 조건부터 설계해야 한다는 판단 기준을 세웠습니다.</p>
+        <figure class="fig">
+    <img src="images/cobot1/three-control-strategies.svg" alt="도식: 오른쪽으로 가속할 때 ① 중력 보상만 적용하면 트레이가 기울어 액체가 쏠리고, ② 수평 유지 제어는 트레이가 수평이지만 액체가 한쪽으로 쏠리며, ③ 슬로싱 억제용 예측 기울기는 가속 방향으로 트레이를 기울여 액면이 용기와 나란함" width="680" height="492" loading="lazy">
+    <figcaption class="muted">질문 기록에서 가져온 원리 설명용 단순 도식으로, 로봇이 오른쪽으로 가속할 때 ① 중력 보상만 적용, ② 수평 유지, ③ 슬로싱 억제용 기울기 제어의 차이를 보여 줍니다.</figcaption>
+  </figure>
+      </div>
+    </div>
+    <div class="step">
+      <h4 class="step-title">사후 분석: 과제 규모와 사흘 검증</h4>
+      <div class="step-body">
+        <p>같은 과제를 제대로 수행하는 기획안을 ChatGPT로 가늠해 보니, 자세 제어와 슬로싱 관측·궤적 비교까지 포함하면 수 주에서 12주 안팎의 단계별 일정이 필요한 수준이었습니다. 이 비교를 통해 사흘이라는 검증 기간과 본래 과제 규모 사이의 간극을 확인했고, 이후 협동로봇 과제를 볼 때 구현 범위와 필요한 지식·일정을 먼저 가늠하는 감각을 얻었습니다.</p>
+        <p class="muted">전체 질문과 답변은 로보틱스 학습 기록 사이트의 <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-joint-torque-force-sensing.html">M0609 힘·토크 센싱 원리</a>, <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-posture-gravity-compensation.html">자세별 외력 추정 비교</a>, <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-tray-leveling-sloshing.html">슬로싱과 실환경 구성</a>, <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-liquid-transport-project-plan.html">액체 운반 프로젝트 기획</a> 글에 정리해 두었습니다.</p>
+      </div>
+    </div>
+  </div>
+  <p class="takeaway">이 경험과 사후 정리를 거치며, 구현 목표가 주어진 하드웨어와 일정 안에서 측정·제어 가능한 범위인지 <strong>작은 검증 코드로 먼저 짚어보고, 제어 연산에 앞서 힘 센싱 구조와 물리적 환경 조건부터 따져야 한다</strong>는 판단 기준을 세웠습니다.</p>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-process">공정 순서 제어</a></p>
+  </details>
+
   <details class="case is-mine"><summary><h3 id="case-grip">물체 잡힘 판정<span class="case-phase">구현 · 문제해결</span></h3><span class="badge-team t-mine">본인 주 담당</span><span class="case-facts"><span class="cf"><b>계기</b><span>깊게 물면 그리퍼가 멈춰 성공도 실패도 아닌 상태 → 실패로 읽으면 물체를 문 채 다시 집으러 감</span></span><span class="cf"><b>방법</b><span>잡힘 신호 우선 · 신호가 없으면 손가락 위치·힘으로 대체 판정</span></span><span class="cf"><b>결과</b><span>실제 로봇 시험에서 잡힘 판정 유지</span></span></span></summary>
   <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-grip">파지 판정·예외 처리</a></p>
   <div class="case-steps">
@@ -233,6 +297,50 @@
   <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-grip">파지 판정·예외 처리</a></p>
   </details>
 
+  <details class="case is-mine"><summary><h3 id="case-env">작업 환경 구성 — 3D 모델(역설계)과 작업 환경 도면<span class="case-phase">구현</span></h3><span class="badge-team t-mine">본인 주 담당</span><span class="case-facts"><span class="cf"><b>계기</b><span>위치가 틀어질 때 대비 → 위치·치수 규격화</span></span><span class="cf"><b>한 일</b><span>SOLIDWORKS 3D 모델(역설계) → 작업 환경 도면 한 장</span></span><span class="cf"><b>담은 것</b><span>작업대 크기 · 공정 위치 5곳 · 로봇 작업 영역 · 그리퍼 치수와 물체별 벌림 폭</span></span><span class="cf"><b>쓰임</b><span>코드가 동작하는 환경 이해 · 도면 치수 ≠ 교시 좌표</span></span></span></summary>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-env">작업 환경 구성</a></p>
+  <div class="case-steps">
+    <div class="step">
+      <h4 class="step-title">블록으로 잡은 작업 환경</h4>
+      <div class="step-body">
+        <p>카메라가 없어 팀은 탁자에 레고 블록으로 물체 위치를 표시·고정하고, 블록으로 환경을 세팅해 위치가 틀어지는 것을 막으려 했습니다. 짧은 개발 기간과 잦은 변동으로 작업 환경 도면을 미리 정하고 시작하지는 못했습니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <h4 class="step-title">SOLIDWORKS 3D 모델(역설계)</h4>
+      <div class="step-body">
+        <p>공정 구성을 마친 뒤, 저는 이미 꾸민 작업 환경을 보고 작업대와 공정 도구를 SOLIDWORKS로 거꾸로 모델링(역설계)했습니다. 작업 영역과 도구 형상을 3차원으로 직접 옮긴 작업입니다.</p>
+        <figure class="fig" id="fig-sw-model">
+    <img src="images/cobot1/solidworks_model_iso.png" alt="SOLIDWORKS 창의 3D 모델 등각 보기. 왼쪽 피처 트리에 WorkSpace, Robot_Base, Spoon, WaterCup, Grinder_Support, Drip_Filter, Order_serve 등 작업대와 도구별 바디가 나열되어 있고, 화면에는 작업대 판 위의 상자·원통·깔때기 모양 형상과 위쪽 참조 평면의 원형 작업 가능 영역 스케치가 보임" width="1435" height="804" loading="lazy">
+    <figcaption class="muted">도면의 바탕이 된 SOLIDWORKS 3D 모델(등각 보기). 왼쪽 피처 트리에 작업대와 도구별 바디가, 위쪽에 원형 작업 가능 영역 스케치가 보입니다.</figcaption>
+  </figure>
+        <figure data-rep class="fig" id="fig-sw-side">
+    <img src="images/cobot1/solidworks_model_side.png" alt="같은 3D 모델의 측면 보기. 바닥의 작업대 판과 파란 수평 참조 평면 선을 기준으로 상자·원통·깔때기 모양 형상의 윤곽이 놓여 있고, 위쪽 높이에 작은 부품 하나가 있음" width="985" height="418" loading="lazy">
+    <figcaption class="muted">같은 모델의 측면 보기. 작업대 바닥과 수평 참조 평면을 기준으로 각 형상의 높이 배치를 볼 수 있습니다.</figcaption>
+  </figure>
+      </div>
+    </div>
+    <div class="step">
+      <h4 class="step-title">작업 환경 도면 한 장</h4>
+      <div class="step-body">
+        <p>위치가 틀어질 때를 대비해, 이 3D 모델을 바탕으로 로봇 작업 영역과 공정 위치, 그리퍼 벌림 폭 등 위치와 치수를 규격화하는 작업 환경 도면을 7월 28일에 한 장으로 정리했습니다.</p>
+        <figure data-rep class="fig" id="fig-layout">
+    <img src="images/cobot1/workspace_layout.jpg" alt="작업 환경 도면: 작업대 크기, 공정 위치 5곳, 로봇 작업 영역, 그리퍼 치수와 물체별 벌림 폭" width="1200" height="848" loading="lazy">
+    <figcaption class="muted">제가 그린 작업 환경 도면. 작업대 크기, 공정 위치 5곳, 로봇 작업 영역, 그리퍼 치수와 물체별 벌림 폭을 한 장에 담았습니다.</figcaption>
+  </figure>
+      </div>
+    </div>
+    <div class="step">
+      <h4 class="step-title">도면의 쓰임과 치수 경계</h4>
+      <div class="step-body">
+        <p>코드가 어떤 환경에서 동작하는지 이해하도록 돕는 문서이며, 도면 치수가 코드의 교시 좌표와 그대로 맞지는 않습니다. 역설계라 치수도 실제와 완전히 일치하지는 않습니다.</p>
+      </div>
+    </div>
+  </div>
+  <p class="takeaway">도면을 사후에 정리하며, <strong>처음부터 작업 환경 도면을 정하고 시작했다면 좋았겠다</strong>는 아쉬움을 남겼습니다.</p>
+  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-env">작업 환경 구성</a></p>
+  </details>
+
   <details class="case is-mine"><summary><h3 id="case-retry">실패 단계 재실행과 복구 분리<span class="case-phase">구현</span></h3><span class="badge-team t-mine">본인 주 담당</span><span class="case-facts"><span class="cf"><b>계기</b><span>실패하면 공정 전체를 다시 시작 → 15초 가까운 나선 드립과 끝난 앞 단계까지 버림</span></span><span class="cf"><b>바꾼 구조</b><span>실패한 단계만 처음부터 다시 실행</span></span><span class="cf"><b>나눈 역할</b><span>현장 정리는 사람 · 재시도 여부는 작업자가 컨트롤박스 버튼으로</span></span></span></summary>
   <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-grip">파지 판정·예외 처리</a> <span class="sep">|</span> <a href="#impl-process">공정 순서 제어</a></p>
   <div class="case-steps">
@@ -281,114 +389,6 @@
   </div>
   <p class="takeaway">이 경험으로 <strong>시스템이 자동으로 처리할 범위와 사람이 판단할 지점을 나누는 설계</strong>를 익혔습니다.</p>
   <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-grip">파지 판정·예외 처리</a> <span class="sep">|</span> <a href="#impl-process">공정 순서 제어</a></p>
-  </details>
-
-  <details class="case is-mine"><summary><h3 id="case-env">작업 환경 구성 — 3D 모델(역설계)과 작업 환경 도면<span class="case-phase">구현</span></h3><span class="badge-team t-mine">본인 주 담당</span><span class="case-facts"><span class="cf"><b>계기</b><span>위치가 틀어질 때 대비 → 위치·치수 규격화</span></span><span class="cf"><b>한 일</b><span>SOLIDWORKS 3D 모델(역설계) → 작업 환경 도면 한 장</span></span><span class="cf"><b>담은 것</b><span>작업대 크기 · 공정 위치 5곳 · 로봇 작업 영역 · 그리퍼 치수와 물체별 벌림 폭</span></span><span class="cf"><b>쓰임</b><span>코드가 동작하는 환경 이해 · 도면 치수 ≠ 교시 좌표</span></span></span></summary>
-  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-env">작업 환경 구성</a></p>
-  <div class="case-steps">
-    <div class="step">
-      <h4 class="step-title">블록으로 잡은 작업 환경</h4>
-      <div class="step-body">
-        <p>카메라가 없어 팀은 탁자에 레고 블록으로 물체 위치를 표시·고정하고, 블록으로 환경을 세팅해 위치가 틀어지는 것을 막으려 했습니다. 짧은 개발 기간과 잦은 변동으로 작업 환경 도면을 미리 정하고 시작하지는 못했습니다.</p>
-      </div>
-    </div>
-    <div class="step">
-      <h4 class="step-title">SOLIDWORKS 3D 모델(역설계)</h4>
-      <div class="step-body">
-        <p>공정 구성을 마친 뒤, 저는 이미 꾸민 작업 환경을 보고 작업대와 공정 도구를 SOLIDWORKS로 거꾸로 모델링(역설계)했습니다. 작업 영역과 도구 형상을 3차원으로 직접 옮긴 작업입니다.</p>
-        <figure class="fig" id="fig-sw-model">
-    <img src="images/cobot1/solidworks_model_iso.png" alt="SOLIDWORKS 창의 3D 모델 등각 보기. 왼쪽 피처 트리에 WorkSpace, Robot_Base, Spoon, WaterCup, Grinder_Support, Drip_Filter, Order_serve 등 작업대와 도구별 바디가 나열되어 있고, 화면에는 작업대 판 위의 상자·원통·깔때기 모양 형상과 위쪽 참조 평면의 원형 작업 가능 영역 스케치가 보임" width="1435" height="804" loading="lazy">
-    <figcaption class="muted">도면의 바탕이 된 SOLIDWORKS 3D 모델(등각 보기). 왼쪽 피처 트리에 작업대와 도구별 바디가, 위쪽에 원형 작업 가능 영역 스케치가 보입니다.</figcaption>
-  </figure>
-        <figure data-rep class="fig" id="fig-sw-side">
-    <img src="images/cobot1/solidworks_model_side.png" alt="같은 3D 모델의 측면 보기. 바닥의 작업대 판과 파란 수평 참조 평면 선을 기준으로 상자·원통·깔때기 모양 형상의 윤곽이 놓여 있고, 위쪽 높이에 작은 부품 하나가 있음" width="985" height="418" loading="lazy">
-    <figcaption class="muted">같은 모델의 측면 보기. 작업대 바닥과 수평 참조 평면을 기준으로 각 형상의 높이 배치를 볼 수 있습니다.</figcaption>
-  </figure>
-      </div>
-    </div>
-    <div class="step">
-      <h4 class="step-title">작업 환경 도면 한 장</h4>
-      <div class="step-body">
-        <p>위치가 틀어질 때를 대비해, 이 3D 모델을 바탕으로 로봇 작업 영역과 공정 위치, 그리퍼 벌림 폭 등 위치와 치수를 규격화하는 작업 환경 도면을 7월 28일에 한 장으로 정리했습니다.</p>
-        <figure data-rep class="fig" id="fig-layout">
-    <img src="images/cobot1/workspace_layout.jpg" alt="작업 환경 도면: 작업대 크기, 공정 위치 5곳, 로봇 작업 영역, 그리퍼 치수와 물체별 벌림 폭" width="1200" height="848" loading="lazy">
-    <figcaption class="muted">제가 그린 작업 환경 도면. 작업대 크기, 공정 위치 5곳, 로봇 작업 영역, 그리퍼 치수와 물체별 벌림 폭을 한 장에 담았습니다.</figcaption>
-  </figure>
-      </div>
-    </div>
-    <div class="step">
-      <h4 class="step-title">도면의 쓰임과 치수 경계</h4>
-      <div class="step-body">
-        <p>코드가 어떤 환경에서 동작하는지 이해하도록 돕는 문서이며, 도면 치수가 코드의 교시 좌표와 그대로 맞지는 않습니다. 역설계라 치수도 실제와 완전히 일치하지는 않습니다.</p>
-      </div>
-    </div>
-  </div>
-  <p class="takeaway">도면을 사후에 정리하며, <strong>처음부터 작업 환경 도면을 정하고 시작했다면 좋았겠다</strong>는 아쉬움을 남겼습니다.</p>
-  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-env">작업 환경 구성</a></p>
-  </details>
-
-  <details class="case is-part"><summary><h3 id="case-topic">트레이 밸런싱에서 핸드드립으로 주제 변경<span class="case-phase">동기</span></h3><span class="badge-team t-part">팀 작업 참여</span><span class="case-facts"><span class="cf"><b>처음 주제</b><span>트레이 밸런싱(쟁반 위 컵의 무게중심 유지) — 7월 20~22일 검증, 저도 검증 코드 작성</span></span><span class="cf"><b>막힌 점</b><span>기울일 때 힘 계산값 변화 해석 · 그리퍼·쟁반·물체 무게 분리 측정</span></span><span class="cf"><b>결정</b><span>7월 23일 핸드드립 커피 자동화로 최종 주제 확정(팀)</span></span><span class="cf"><b>사후 분석</b><span>프로젝트 뒤 M0609 관절 토크 기반 힘 감지 원리 재탐구</span></span></span></summary>
-  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-process">공정 순서 제어</a></p>
-  <ul class="phase-facts">
-    <li><b>과제</b><span>ROS2를 활용한 로봇 자동화 공정 시스템 구현 프로젝트</span></li>
-    <li><b>장비</b><span>Doosan M0609 협동로봇 · OnRobot RG2 그리퍼 · 카메라 없음</span></li>
-    <li><b>주제 기준</b><span>카메라 없이 구현 가능 · 실생활 적용 · 다양한 단계</span></li>
-  </ul>
-  <div class="case-steps">
-    <div class="step">
-      <h4 class="step-title">트레이 밸런싱 사흘간 검증</h4>
-      <div class="step-body">
-        <p>과정에서 주어진 과제는 ROS 2를 활용한 로봇 자동화 공정 구현이었습니다. 팀은 먼저 트레이 밸런싱을 7월 20일부터 사흘간 검증했고, 저도 가능성을 검증하는 코드를 직접 짰습니다.</p>
-      </div>
-    </div>
-    <div class="step">
-      <h4 class="step-title">해석·측정하지 못한 힘과 무게중심</h4>
-      <div class="step-body">
-        <p>하지만 긴 그리퍼와 무거운 쟁반이 이어진 구조에서 쟁반을 기울일 때 힘 계산값이 달라지는 이유를 해석하지 못했고, 그리퍼·쟁반·물체의 무게와 무게중심 변화를 나누어 측정하지도 못했습니다. 힘 감지 원리와 관성을 다룰 이론적 배경이 부족하고 기간도 짧아, 확신 없이 추가 센서를 붙여 보완하기도 어려웠습니다.</p>
-      </div>
-    </div>
-    <div class="step">
-      <h4 class="step-title">카메라 없이 구현할 공정 후보 검토</h4>
-      <div class="step-body">
-        <p>팀은 카메라 없이 구현할 수 있는 공정 후보들을 검토한 끝에, 실생활에 적용할 수 있고 다양한 단계를 다룰 수 있는 핸드드립 커피로 7월 23일에 최종 주제를 확정했습니다.</p>
-      </div>
-    </div>
-    <div class="step">
-      <h4 class="step-title">평가 기준 표현과 멘토 질문</h4>
-      <div class="step-body">
-        <p>급하게 정한 주제라 팀은 바꾼 주제를 평가 기준에 맞게 어떻게 표현하고 협동로봇을 어떻게 프로그래밍할지 멘토에게 물었고, 이후 접촉 감지와 물체 잡힘 판단, 나선 동작 구현으로 빠르게 이어 갔습니다.</p>
-      </div>
-    </div>
-    <div class="step">
-      <h4 class="step-title">사후 분석: 관절 토크로 힘 추정</h4>
-      <div class="step-body">
-        <p>프로젝트가 끝난 뒤에는 앞서 트레이 밸런싱에서 쟁반을 기울일 때 힘 계산값이 달라지는 이유를 해석하지 못했던 지점을 다시 짚고자 ChatGPT에 직접 질문하며, 협동로봇의 힘 감지 원리부터 정리했습니다. 처음에는 엔드이펙터에 걸리는 힘을 직접 측정한다고 생각했지만, M0609는 6개 관절 토크 센서 값에서 동역학 모델을 보상한 뒤 자코비안 역연산으로 TCP의 힘과 모멘트를 추정하는 구조였습니다. 그 결과 로봇 자세와 레버암에 따라 추정 품질이 달라지며, 긴 그리퍼에 무거운 쟁반을 단 구조는 긴 레버암과 하중 오프셋이 겹쳐 외력 추정에 불리한 조건이었던 것으로 이해하게 되었습니다.</p>
-        <figure class="fig">
-    <img src="images/cobot1/posture-comparison.jpg" alt="ChatGPT 생성 그림: 관절 토크 τext = J(q)^T Wext 식 아래 세 자세 비교. 왼쪽 비교적 유리한 자세(짧은 레버암, 자코비안 조건 양호, 외력 추정 안정적), 가운데 팔을 과도하게 편 자세(특이점 근처, 작은 외력에도 큰 관절 토크 변화, 추정 불안정), 오른쪽 긴 공구와 손목 꺾임(레버암 증가, 중력·관성 영향 큼, 모델 오차에 민감)" width="1200" height="900" loading="lazy">
-    <figcaption class="muted">프로젝트 뒤 정리한 질문 기록에서 가져온 ChatGPT 생성 그림으로, 유리한 자세와 팔을 편 자세, 긴 공구와 손목 꺾임 같은 불리한 자세에 따른 외력 추정 품질을 비교한 개념도입니다.</figcaption>
-  </figure>
-      </div>
-    </div>
-    <div class="step">
-      <h4 class="step-title">사후 분석: 계산보다 환경 구성</h4>
-      <div class="step-body">
-        <p>이어서 중력 보상으로 쟁반 수평을 유지하려던 접근도 다시 짚어 보았습니다. 저는 질문에서 연산을 최적화하더라도 실제 환경 구성으로 보조하지 않으면 쏟아짐을 막기 어려워 보인다고 짚었고, 답변은 중력 보상, 수평 유지, 내용물 출렁임 억제가 각각 다른 제어 문제이며 가감속·저크 제한과 트레이 고정 같은 기구적 안정화가 우선이라는 결론으로 이어졌습니다. 이 정리를 통해 협동로봇을 다룰 때는 제어 연산에 앞서 물리적 작업 환경과 궤적 조건부터 설계해야 한다는 판단 기준을 세웠습니다.</p>
-        <figure class="fig">
-    <img src="images/cobot1/three-control-strategies.svg" alt="도식: 오른쪽으로 가속할 때 ① 중력 보상만 적용하면 트레이가 기울어 액체가 쏠리고, ② 수평 유지 제어는 트레이가 수평이지만 액체가 한쪽으로 쏠리며, ③ 슬로싱 억제용 예측 기울기는 가속 방향으로 트레이를 기울여 액면이 용기와 나란함" width="680" height="492" loading="lazy">
-    <figcaption class="muted">질문 기록에서 가져온 원리 설명용 단순 도식으로, 로봇이 오른쪽으로 가속할 때 ① 중력 보상만 적용, ② 수평 유지, ③ 슬로싱 억제용 기울기 제어의 차이를 보여 줍니다.</figcaption>
-  </figure>
-      </div>
-    </div>
-    <div class="step">
-      <h4 class="step-title">사후 분석: 과제 규모와 사흘 검증</h4>
-      <div class="step-body">
-        <p>같은 과제를 제대로 수행하는 기획안을 ChatGPT로 가늠해 보니, 자세 제어와 슬로싱 관측·궤적 비교까지 포함하면 수 주에서 12주 안팎의 단계별 일정이 필요한 수준이었습니다. 이 비교를 통해 사흘이라는 검증 기간과 본래 과제 규모 사이의 간극을 확인했고, 이후 협동로봇 과제를 볼 때 구현 범위와 필요한 지식·일정을 먼저 가늠하는 감각을 얻었습니다.</p>
-        <p class="muted">전체 질문과 답변은 로보틱스 학습 기록 사이트의 <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-joint-torque-force-sensing.html">M0609 힘·토크 센싱 원리</a>, <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-posture-gravity-compensation.html">자세별 외력 추정 비교</a>, <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-tray-leveling-sloshing.html">슬로싱과 실환경 구성</a>, <a href="https://gwanhuigim.github.io/robotics-knowledge/articles/m0609-liquid-transport-project-plan.html">액체 운반 프로젝트 기획</a> 글에 정리해 두었습니다.</p>
-      </div>
-    </div>
-  </div>
-  <p class="takeaway">이 경험과 사후 정리를 거치며, 구현 목표가 주어진 하드웨어와 일정 안에서 측정·제어 가능한 범위인지 <strong>작은 검증 코드로 먼저 짚어보고, 제어 연산에 앞서 힘 센싱 구조와 물리적 환경 조건부터 따져야 한다</strong>는 판단 기준을 세웠습니다.</p>
-  <p class="muted">프로젝트 구현에서 보기 → <a href="#impl-process">공정 순서 제어</a></p>
   </details>
 
   <details class="case case-minor is-mine"><summary><h3 id="case-probe">힘 센서 접촉 탐지로 물체 중심 좌표 구하기(probe_grip)<span class="case-phase">구현</span></h3><span class="badge-team t-mine">개인 개발</span><span class="case-facts"><span class="cf"><b>범위</b><span>개인 개발 · 팀 제출본에 병합하지 않은 별개 모듈</span></span><span class="cf"><b>방법</b><span>엔드이펙터에 닿는 힘을 협동로봇 힘 센서로 감지 → 물체 중심 좌표 산출</span></span><span class="cf"><b>한 일</b><span>힘 측정 방식이 다른 접촉 탐지 4가지 · 각각 동작 확인</span></span><span class="cf"><b>조정</b><span>힘 센서 측정 방식·축 방향 숙지 → 작용 힘 조건 부호 조정</span></span></span></summary>
