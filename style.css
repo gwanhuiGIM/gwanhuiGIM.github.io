@@ -971,7 +971,8 @@ main.subjects ul.phase-facts li > b::before { content: "•"; margin-right: 6px;
 
 /* 기술 보기 갈래 끝 관련 페이지 링크(mech.html, 2026-11-28) — p.tools와 달리 검색 대상 아님 */
 .kw2 p.go { font-size: 13px; margin: 6px 0 2px 14px; }
-/* 대표 핵심역량 9개(2026-11-28): 3열일 때는 3×3이 맞으니 마지막 홀수 카드를 넓히지 않는다(2열 이하는 위 규칙 그대로). 3열 시작 = 목록 폭 924px(카드 3×300 + 간격 2×12) — 화면 폭이 아니라 목록 폭으로 판정 */
+/* 2026-12-04 03·06 카드를 합쳐 8개가 되어 지금은 이 규칙이 걸리지 않는다(홀수로 돌아오면 다시 적용).
+   대표 핵심역량 9개(2026-11-28): 3열일 때는 3×3이 맞으니 마지막 홀수 카드를 넓히지 않는다(2열 이하는 위 규칙 그대로). 3열 시작 = 목록 폭 924px(카드 3×300 + 간격 2×12) — 화면 폭이 아니라 목록 폭으로 판정 */
 .home .core7 ol { container-type: inline-size; }
 @container (min-width: 924px) { .home .core7 > ol > li:last-child:nth-child(odd) { grid-column: auto; } }
 
