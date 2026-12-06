@@ -1037,15 +1037,7 @@ nav.toc .toc-no { font-variant-numeric: tabular-nums; font-size: 12px; font-weig
 @media (max-width: 1159.98px) { .toc-mpager.show { display: flex; } }
 @media print { .toc-mpager { display: none !important; } }
 
-/* plc.html 슬라이드형 요약 레이아웃(2026-12-06, 사용자 "강의 요약 슬라이드처럼 … 부분마다 핵심이 잘 보이도록") — plc- 접두사로 이 페이지에만 쓰임 */
-.plc-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); margin: 8px 0 4px; }
-.plc-card { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 12px; padding: 16px 18px; }
-.plc-card .no { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
-.plc-card h3 { margin: 4px 0 6px; font-size: 19px; }
-.plc-card .key { margin: 0 0 10px; font-weight: 600; font-size: 15px; line-height: 1.45; }
-.plc-card ul, .plc-slide ul, .plc-use ul, .plc-day ul { margin: 0; padding-left: 18px; }
-.plc-card li, .plc-slide li, .plc-use li, .plc-day li { margin: 5px 0; max-width: none; font-size: 15px; line-height: 1.55; }
-.plc-slide { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; }
+/* plc.html 레이아웃(2026-12-06, 사용자 "부분마다 핵심이 잘 보이도록") — plc- 접두사로 이 페이지에만 쓰임. 요약 카드·수강 이유 상자·일차 카드 규칙은 사용자 "안 쓰는 CSS도 지워줘"로 삭제 */
 .plc-use-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
 .plc-use { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
 .plc-use h3 { margin: 0 0 10px; font-size: 17px; display: flex; gap: 10px; align-items: center; }
@@ -1053,12 +1045,15 @@ nav.toc .toc-no { font-variant-numeric: tabular-nums; font-size: 12px; font-weig
 .plc-use dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 12px; font-size: 15px; line-height: 1.55; }
 .plc-use dt { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft, transparent); border-radius: 6px; padding: 2px 8px; height: fit-content; margin-top: 2px; }
 .plc-use dd { margin: 0; }
-.plc-days { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-.plc-day { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-.plc-day .d { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .06em; }
-.plc-day h3 { margin: 4px 0 8px; font-size: 16px; }
 .plc-meta { font-size: 14px; }
 details.case.plc-toggle { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 4px 16px; margin: 12px 0; }
 details.case.plc-toggle > summary > h3 { font-size: 17px; }
 details.case.plc-toggle > summary .muted { font-size: 13px; font-weight: 400; margin-left: 6px; }
 details.case.plc-toggle[open] > summary .muted { display: none; }
+/* 토글 안 일차 목록: 일차·주제를 한 줄로 띄우고 설명은 그 아래 들여쓰기(사용자 "강조하는 부분(각 일차의 주제 등)은 들여쓰기나 줄바꿈 등으로 눈에 보이게") */
+details.case.plc-toggle ul.phase-facts { max-width: none; margin: 4px 0 14px; }
+details.case.plc-toggle ul.phase-facts li { display: block; padding: 10px 0; border-top: 1px solid var(--line); }
+details.case.plc-toggle ul.phase-facts li:first-child { border-top: 0; }
+details.case.plc-toggle ul.phase-facts li > b { display: block; color: var(--fg); font-size: 16px; margin-bottom: 4px; }
+details.case.plc-toggle ul.phase-facts li > b .day { color: var(--accent); margin-right: 8px; }
+details.case.plc-toggle ul.phase-facts li > span { display: block; padding-left: 1.4em; color: var(--muted); }
