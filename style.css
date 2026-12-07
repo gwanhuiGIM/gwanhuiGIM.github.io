@@ -1062,9 +1062,10 @@ details.case.plc-toggle ul.phase-facts li > span { display: block; padding-left:
 .home .bento .contact-t .resource-grid > .i-plc::before { content: "▦"; }
 @media (min-width: 861px) {
   .home .bento .contact-t .resource-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .home .bento .contact-t .resource-grid > span { grid-column: span 3; }
+  .home .bento .contact-t .resource-grid > span,
+  .home .bento .contact-t .resource-grid > span:last-child:nth-child(odd) { grid-column: span 3; }
   .home .bento .contact-t .resource-grid > span:nth-child(-n+3) { grid-column: span 4; }
 }
 @media (min-width: 521px) and (max-width: 860px) {
-  .home .bento .contact-t .resource-grid > span:last-child { grid-column: 1 / -1; }
+  .home .bento .contact-t .resource-grid > span:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
